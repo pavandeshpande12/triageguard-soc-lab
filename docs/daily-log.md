@@ -28,3 +28,10 @@
 - Fix: disabled Virtual Machine Platform, Memory Integrity (HVCI) and hypervisor launch at boot. To be re-enabled after the project.
 - Second problem: the first ISO (Windows 11 LTSC eval, 2024 build) was already expired ("Notification mode"). Replaced it with Windows 11 Enterprise eval 26H2 and verified it against Microsoft's published SHA256.
 - Reinstalled Windows using VirtualBox unattended install.
+
+## Day 3: Dec 22, 2026: Clean Windows install
+- First 26H2 install looped: UEFI couldn't find bootmgfw.efi on disk, so the VM fell back to the installer, which offered to "continue an upgrade".
+- Root cause: phase 1 never completed, and stale UEFI boot entries remained from the earlier LTSC install.
+- Fix: new virtual disk, reset UEFI NVRAM (re-enrolled Secure Boot keys), reran the unattended install without interrupting it.
+- Result: Windows 11 Enterprise eval installed, 90-day license confirmed with slmgr /xpr.
+- Took a clean snapshot ("clean-install") as a rollback point before Sysmon, the agent and the attacks.
